@@ -1,7 +1,7 @@
 {
     "name": "webexmachina/contao-mosparo-widget-bundle",
-    "description": "Masporo Widget Integration for Contao Open Source CMS",
-     "keywords": ["captcha", "masporo", "widget", "form", "spam", "webexmachina", "module", "contao"],
+    "description": "Mosparo Widget Integration for Contao Open Source CMS",
+     "keywords": ["captcha", "mosparo", "widget", "form", "spam", "webexmachina", "module", "contao"],
     "type": "contao-bundle",
     "license": "LGPL-3.0+",
     "authors": [
@@ -23,7 +23,7 @@
     },
     "autoload":{
         "psr-4": {
-            "WEM\\MasporoBundle\\": "src/"
+            "WEM\\MosparoBundle\\": "src/"
         },
         "classmap": [
             "src/Resources/contao/"
@@ -36,7 +36,7 @@
         ]
     },
     "extra":{
-        "contao-manager-plugin": "WEM\\MasporoBundle\\ContaoManager\\Plugin"
+        "contao-manager-plugin": "WEM\\MosparoBundle\\ContaoManager\\Plugin"
     },
     "require-dev": {
         "contao/manager-plugin": "@stable",

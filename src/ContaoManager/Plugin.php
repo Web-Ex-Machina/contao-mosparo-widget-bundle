@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace WEM\MasporoBundle\ContaoManager;
+namespace WEM\MosparoBundle\ContaoManager;
 
 use Contao\CoreBundle\ContaoCoreBundle;
 use Contao\ManagerPlugin\Bundle\BundlePluginInterface;
 use Contao\ManagerPlugin\Bundle\Config\BundleConfig;
 use Contao\ManagerPlugin\Bundle\Parser\ParserInterface;
-use WEM\MasporoBundle\MasporoBundle;
+use WEM\MosparoBundle\MosparoBundle;
 
 /**
  * Plugin for the Contao Manager.
@@ -23,9 +23,9 @@ class Plugin implements BundlePluginInterface
     public function getBundles(ParserInterface $parser): array
     {
         return [
-            BundleConfig::create(MasporoBundle::class)
+            BundleConfig::create(MosparoBundle::class)
                 ->setLoadAfter([ContaoCoreBundle::class])
-                ->setReplace(['wem-masporo']),
+                ->setReplace(['wem-mosparo']),
         ];
     }
 }

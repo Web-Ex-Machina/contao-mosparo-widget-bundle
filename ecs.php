@@ -11,11 +11,11 @@ use Symplify\EasyCodingStandard\Config\ECSConfig;
 return ECSConfig::configure()
     ->withConfiguredRule(HeaderCommentFixer::class, [
         'header' =>
-"Contao Masporo Widget for Contao Open Source CMS
+"Contao Mosparo Widget for Contao Open Source CMS
 @author     Web Ex Machina
 
 @see        https://github.com/Web-Ex-Machina/contao-mosparo-widget-bundle
-@license    https://www.apache.org/licenses/LICENSE-2.0"])
+@license    https://www.gnu.org/licenses/lgpl+gpl-3.0.txt"])
     ->withPaths([
         __DIR__ . '/src',
     ])

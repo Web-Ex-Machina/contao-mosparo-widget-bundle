@@ -1,2 +1,2 @@
-Extension "Masporo Widget" for Contao Open Source CMS
+Extension "Mosparo Widget" for Contao Open Source CMS
 ========

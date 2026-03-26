@@ -1,9 +1,9 @@
-Extension "Masporo Widget" for Contao Open Source CMS
+Extension "Mosparo Widget" for Contao Open Source CMS
 ======================
 
 Functionnalities
 -------------------
- * Add a new Form Widget to integrate Masporo captcha system.
+ * Add a new Form Widget to integrate Mosparo captcha system.
 
 System requirements
 -------------------

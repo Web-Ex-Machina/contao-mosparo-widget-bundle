@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WEM\MasporoBundle\DependencyInjection;
+namespace WEM\MosparoBundle\DependencyInjection;
 
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -14,7 +14,7 @@ use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
  *
  * @author Web ex Machina <https://www.webexmachina.fr>
  */
-class MasporoExtension extends Extension
+class MosparoExtension extends Extension
 {
     /**
      * {@inheritdoc}
