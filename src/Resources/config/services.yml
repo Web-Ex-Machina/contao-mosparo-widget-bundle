@@ -1,0 +1,15 @@
+services:
+    _defaults:
+        autoconfigure: true
+
+    WEM\MosparoBundle\Service\MosparoService:
+        arguments: [
+                '@logger',
+                '@http_client',
+        ]
+
+    WEM\MosparoBundle\EventListener\CompileFormFieldsListener:
+        arguments:
+            - '@WEM\MosparoBundle\Service\MosparoService'
+        tags:
+            - { name: contao.hook, hook: compileFormFields }
