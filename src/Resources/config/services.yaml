@@ -12,6 +12,10 @@ services:
             $mosparoPublicKey: '%wem_mosparo.public_key%'
             $mosparoPrivateKey: '%wem_mosparo.private_key%'
 
+    WEM\MosparoBundle\:
+        resource: ../../../src/
+        exclude: ../../../src/{DependencyInjection,Config,Widget}
+
     WEM\MosparoBundle\Service\MosparoService:
         arguments: [
                 '@logger',
