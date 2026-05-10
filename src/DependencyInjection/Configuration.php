@@ -8,10 +8,12 @@ use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
 class Configuration implements ConfigurationInterface
-{
+{    
+    public const ROOT_KEY = 'wem_mosparo';
+
     public function getConfigTreeBuilder(): TreeBuilder
     {
-        $treeBuilder = new TreeBuilder('wem_mosparo');
+        $treeBuilder = new TreeBuilder(self::ROOT_KEY);
 
         $treeBuilder->getRootNode()
             ->children()
