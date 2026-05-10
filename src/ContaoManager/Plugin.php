@@ -25,7 +25,6 @@ class Plugin implements BundlePluginInterface
         return [
             BundleConfig::create(MosparoBundle::class)
                 ->setLoadAfter([ContaoCoreBundle::class])
-                ->setReplace(['wem-mosparo']),
         ];
     }
 }

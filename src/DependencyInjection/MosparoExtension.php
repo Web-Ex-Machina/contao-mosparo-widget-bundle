@@ -19,13 +19,35 @@ class MosparoExtension extends Extension
     /**
      * {@inheritdoc}
      */
-    public function load(array $mergedConfig, ContainerBuilder $container): void
+    public function getAlias(): string
     {
+        return Configuration::ROOT_KEY;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function load(array $configs, ContainerBuilder $container): void
+    {
+        $configuration = new Configuration();
+
+        $config = $this->processConfiguration($configuration, $configs);
+
         $loader = new YamlFileLoader(
             $container,
             new FileLocator(__DIR__.'/../Resources/config')
         );
 
-        $loader->load('services.yml');
+        $loader->load('services.yaml');
+
+        $rootKey = $this->getAlias();
+
+        $container->setParameter($rootKey.'.host', $config['host']);
+        $container->setParameter($rootKey.'.uuid', $config['uuid']);
+        $container->setParameter($rootKey.'.public_key', $config['public_key']);
+        $container->setParameter($rootKey.'.private_key', $config['private_key']);
+        $container->setParameter($rootKey.'.simple_css_link', $config['simple_css_link']);
+        $container->setParameter($rootKey.'.advanced_css_link', $config['advanced_css_link']);
+        $container->setParameter($rootKey.'.js_link', $config['js_link']);
     }
 }
