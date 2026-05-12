@@ -50,11 +50,11 @@ class MosparoService
             ."<script async defer>
                 window.captchas = window.captchas || [];
                 setTimeout(() => {
-                    if (window.captchas['${id}']) {
-                        window.hcaptcha.reset(window.captchas['${id}'])
+                    if (window.captchas['{$id}']) {
+                        window.hcaptcha.reset(window.captchas['{$id}'])
                     }
                     else {
-                        window.captchas['${id}'] = window.hcaptcha.render('$id')
+                        window.captchas['{$id}'] = window.hcaptcha.render('$id')
                     }
                 }, 500);
             </script>";
