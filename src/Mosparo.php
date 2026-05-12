@@ -11,9 +11,6 @@ class Mosparo
 {
     public function __construct(
         private readonly Connection $connection,
-        private readonly string $mosparoSimpleCssLink,
-        private readonly string $mosparoAdvancedCssLink,
-        private readonly string $mosparoJsLink,
         private readonly string $mosparoHost,
         private readonly string $mosparoUuid,
         private readonly string $mosparoPublicKey,

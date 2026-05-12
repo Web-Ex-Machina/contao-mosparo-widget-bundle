@@ -46,8 +46,5 @@ class MosparoExtension extends Extension
         $container->setParameter($rootKey.'.uuid', $config['uuid']);
         $container->setParameter($rootKey.'.public_key', $config['public_key']);
         $container->setParameter($rootKey.'.private_key', $config['private_key']);
-        $container->setParameter($rootKey.'.simple_css_link', $config['simple_css_link']);
-        $container->setParameter($rootKey.'.advanced_css_link', $config['advanced_css_link']);
-        $container->setParameter($rootKey.'.js_link', $config['js_link']);
     }
 }

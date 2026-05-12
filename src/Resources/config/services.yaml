@@ -4,9 +4,6 @@ services:
         autoconfigure: true
         public: false
         bind:
-            $mosparoSimpleCssLink: '%wem_mosparo.simple_css_link%'
-            $mosparoAdvancedCssLink: '%wem_mosparo.advanced_css_link%'
-            $mosparoJsLink: '%wem_mosparo.js_link%'
             $mosparoHost: '%wem_mosparo.host%'
             $mosparoUuid: '%wem_mosparo.uuid%'
             $mosparoPublicKey: '%wem_mosparo.public_key%'
