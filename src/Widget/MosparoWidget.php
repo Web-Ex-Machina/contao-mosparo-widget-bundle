@@ -37,22 +37,25 @@ class MosparoWidget extends Widget
         $this->captcha = System::getContainer()->get(MosparoService::class);
     }
 
+    public function getWidgetId(): string
+    {
+        return 'mosparo-box' . FormFieldModel::findById($this->id)->pid;
+    }
+
     public function validate(): void
     {
         // In case the value was set programmatically because of AJAX etc.
         $_POST = empty($_POST) ? Controller::getContainer()->get('request_stack')->getCurrentRequest()->request->all() : $_POST;
 
-        if (!isset($_POST['mosparo-captcha'])) {
+        if (!isset($_POST['_mosparo_submitToken']) || !isset($_POST['_mosparo_validationToken'])) {
             $this->class = 'error';
-            $this->addError($GLOBALS['TL_LANG']['ERR']['mosparo_captcha']['noPostVar']);
+            $this->addError($GLOBALS['TL_LANG']['ERR']['mosparo_captcha']['missingPostVars']);
 
             return;
         }
 
-        $captchaResponse = $_POST['mosparo-captcha'];
-
         try {
-            $codeValid = $this->captcha->validate($captchaResponse);
+            $codeValid = $this->captcha->validate($_POST);
 
             if (!$codeValid) {
                 $this->class = 'error';
@@ -74,8 +77,6 @@ class MosparoWidget extends Widget
             return '';
         }
 
-        $id = 'captcha'.FormFieldModel::findById($this->id)->pid;
-
-        return $this->captcha->getCaptchaHtml($id, $this->class, $this->getAttributes());
+        return $this->captcha->getCaptchaHtml($this->getWidgetId(), $this->class, $this->getAttributes());
     }
 }

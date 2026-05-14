@@ -10,6 +10,19 @@
                 <source>Provides an &lt;a href="https://mosparo.io/" title="mosparo.io" target="_blank"&gt;Mosparo&lt;/a&gt; antispam form field to verify that the form is being submitted by a human (CAPTCHA).</source>
                 <target>Affiche un champ anti-spam &lt;a href="https://mosparo.io/" title="mosparo.io" target="_blank"&gt;Mosparo&lt;/a&gt; qui vérifie que le formulaire a été envoyé par un humain (CAPTCHA).</target>
             </trans-unit>
+
+            <trans-unit id="ERR.mosparo_captcha.missingPostVars">
+                <source>Missing Mosparo POST vars</source>
+                <target>Variables POST Mosparo manquantes</target>
+            </trans-unit>
+            <trans-unit id="ERR.mosparo_captcha.invalid">
+                <source>Mosparo validation invalid</source>
+                <target>Validation Mosparo invalide</target>
+            </trans-unit>
+            <trans-unit id="ERR.mosparo_captcha.failed">
+                <source>Mosparo validation failed</source>
+                <target>Validation Mosparo échouée</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

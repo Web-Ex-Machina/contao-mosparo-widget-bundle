@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WEM\MosparoBundle\Service;
 
+use Mosparo\ApiClient\Client as MosparoApi;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Mime\Part\Multipart\FormDataPart;
 use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
@@ -66,42 +67,31 @@ class MosparoService
     }
 
     /**
-     * Validates a captcha response code against the hCaptcha-API.
+     * Validates a captcha response code.
      *
-     * @param string $data The captcha response string to validate
-     *
-     * @throws TransportExceptionInterface
-     * @throws ServerExceptionInterface
-     * @throws RedirectionExceptionInterface
-     * @throws DecodingExceptionInterface
-     * @throws ClientExceptionInterface
+     * @param array $data The captcha response string to validate
      *
      * @return bool whether the captcha code is valid (pass) or not (reject)
      */
-    public function validate(string $data): bool
+    public function validate(array $data): bool
     {
-        $validationPayload = [
-            'secret' => $this->captchaSecret,
-            'response' => $data,
-        ];
-        $validationPayload = new FormDataPart($validationPayload);
-
-        $validationRequest = $this->httpClient->request(
-            'POST',
-            'https://hcaptcha.com/siteverify',
-            [
-                'headers' => $validationPayload->getPreparedHeaders()->toArray(),
-                'body' => $validationPayload->bodyToIterable(),
-            ]
+        $client = new MosparoApi(
+            $this->mosparoHost, 
+            $this->mosparoPublicKey, 
+            $this->mosparoPrivateKey
         );
 
-        if (200 !== $validationRequest->getStatusCode()) {
-            $this->logger->error('[RapidCaptcha] Captcha verify failed: '.$validationRequest->getStatusCode());
+        $mosparoSubmitToken = $data['_mosparo_submitToken'];
+        $mosparoValidationToken = $data['_mosparo_validationToken'];
 
-            return false;
+        $result = $client->verifySubmission($data, $mosparoSubmitToken, $mosparoValidationToken);
+
+        dump($result);
+
+        if ($result->isSubmittable()) {
+            return true;
         }
-        $validationResponse = $validationRequest->toArray();
 
-        return  $validationResponse['success'];
+        throw new Exception(implode(', ', $result->getIssues()));
     }
 }
