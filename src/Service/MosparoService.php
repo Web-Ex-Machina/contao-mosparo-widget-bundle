@@ -16,8 +16,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 class MosparoService
 {
     public function __construct(
-        private readonly LoggerInterface $logger, 
-        private readonly HttpClientInterface $httpClient,
+        private LoggerInterface $logger, 
+        private HttpClientInterface $httpClient,
         private readonly string $mosparoHost,
         private readonly string $mosparoUuid,
         private readonly string $mosparoPublicKey,
