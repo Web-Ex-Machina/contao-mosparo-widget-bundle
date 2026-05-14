@@ -3,21 +3,16 @@ services:
         autowire: true
         autoconfigure: true
         public: false
+
+    WEM\MosparoBundle\Service\MosparoService:
+        arguments:
+            - '@logger'
+            - '@http_client'
         bind:
             $mosparoHost: '%wem_mosparo.host%'
             $mosparoUuid: '%wem_mosparo.uuid%'
             $mosparoPublicKey: '%wem_mosparo.public_key%'
             $mosparoPrivateKey: '%wem_mosparo.private_key%'
-
-    WEM\MosparoBundle\:
-        resource: ../../../src/
-        exclude: ../../../src/{DependencyInjection,Resources}
-
-    WEM\MosparoBundle\Service\MosparoService:
-        arguments: [
-                '@logger',
-                '@http_client',
-        ]
 
     WEM\MosparoBundle\EventListener\CompileFormFieldsListener:
         arguments:

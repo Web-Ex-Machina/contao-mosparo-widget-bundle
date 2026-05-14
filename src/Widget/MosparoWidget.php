@@ -15,19 +15,10 @@ use WEM\MosparoBundle\Service\MosparoService;
  */
 class MosparoWidget extends Widget
 {
-    /**
-     * The CSS class prefix.
-     *
-     * @var string
-     */
+    protected $blnSubmitInput = false;
+    protected $blnForAttribute = true;
     protected $strPrefix = 'widget widget-recaptcha';
-
-    /**
-     * Template.
-     *
-     * @var string
-     */
-    protected $strTemplate = 'mosparo_captcha';
+    protected $strTemplate = 'form_mosparo_captcha';
 
     private MosparoService $captcha;
 
@@ -77,7 +68,7 @@ class MosparoWidget extends Widget
         }
     }
 
-    public function generate()
+    public function generate(): string
     {
         // @phpstan-ignore-next-line
         if (TL_MODE === 'BE') {

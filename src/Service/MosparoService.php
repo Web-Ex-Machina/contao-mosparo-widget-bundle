@@ -15,16 +15,14 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class MosparoService
 {
-    private string $captchaSiteKey;
-
-    private string $captchaSecret;
-
-    private HttpClientInterface $httpClient;
-
-    private LoggerInterface $logger;
-
-    public function __construct(LoggerInterface $logger, HttpClientInterface $httpClient)
-    {
+    public function __construct(
+        private readonly LoggerInterface $logger, 
+        private readonly HttpClientInterface $httpClient,
+        private readonly string $mosparoHost,
+        private readonly string $mosparoUuid,
+        private readonly string $mosparoPublicKey,
+        private readonly string $mosparoPrivateKey,
+    ) {
         $this->httpClient = $httpClient;
         $this->logger = $logger;
 
