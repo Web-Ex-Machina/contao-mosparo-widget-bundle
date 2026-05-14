@@ -19,7 +19,6 @@ class MosparoWidget extends Widget
     protected $blnForAttribute = true;
     protected $strPrefix = 'widget widget-recaptcha';
     protected $strTemplate = 'form_mosparo_captcha';
-
     private MosparoService $captcha;
 
     public function __construct($arrAttributes = null)

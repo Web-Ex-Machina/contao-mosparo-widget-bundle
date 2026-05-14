@@ -24,16 +24,14 @@
     "autoload":{
         "psr-4": {
             "WEM\\MosparoBundle\\": "src/"
-        },
-        "classmap": [
-            "src/Resources/contao/"
-        ],
-        "exclude-from-classmap": [
-            "src/Resources/contao/config/",
-            "src/Resources/contao/dca/",
-            "src/Resources/contao/languages/",
-            "src/Resources/contao/templates/"
-        ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "contao-components/installer": false,
+            "contao/manager-plugin": false,
+            "contao-community-alliance/composer-plugin": true
+        }
     },
     "extra":{
         "contao-manager-plugin": "WEM\\MosparoBundle\\ContaoManager\\Plugin"
