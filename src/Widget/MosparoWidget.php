@@ -17,7 +17,7 @@ class MosparoWidget extends Widget
 {
     protected $blnSubmitInput = false;
     protected $blnForAttribute = true;
-    protected $strPrefix = 'widget widget-recaptcha';
+    protected $strPrefix = 'widget widget-mosparo-captcha';
     protected $strTemplate = 'form_mosparo_captcha';
     private MosparoService $captcha;
 
@@ -76,6 +76,6 @@ class MosparoWidget extends Widget
 
         $id = 'captcha'.FormFieldModel::findById($this->id)->pid;
 
-        return $this->captcha->getCaptchaHtml($id, $this->class, $this->getAttributes(), $this->arrConfiguration['captcha_theme'], $this->arrConfiguration['captcha_size'], $this->arrConfiguration['captcha_type']);
+        return $this->captcha->getCaptchaHtml($id, $this->class, $this->getAttributes());
     }
 }

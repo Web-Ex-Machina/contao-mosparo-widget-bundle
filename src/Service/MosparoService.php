@@ -23,39 +23,46 @@ class MosparoService
         private readonly string $mosparoPublicKey,
         private readonly string $mosparoPrivateKey,
     ) {
-        $this->httpClient = $httpClient;
-        $this->logger = $logger;
-
-        // Retrieve config
-
     }
 
     public function getStylesHtml(): string
     {
-        return '';
+        return sprintf('<link href="%s/build/mosparo-frontend.css" rel="stylesheet">', $this->mosparoHost);
     }
 
     public function getScriptHtml(): string
     {
-        return '<script async src="https://js.hcaptcha.com/1/api.js?hl='.$GLOBALS['TL_LANGUAGE'].'&render=explicit"></script>';
+        return sprintf('<script src="%s/build/mosparo-frontend.js" defer></script>', $this->mosparoHost);
     }
 
-    public function getCaptchaHtml(?string $id = null, ?string $class = null, string $attributes = '', string $theme = 'light', string $size = 'normal', string $type = 'image'): string
+    public function getCaptchaHtml(string $id, ?string $class = null, string $attributes = ''): string
     {
-        $attributes .= " data-theme=\"$theme\" data-size=\"$size\" data-type=\"$type\"";
+        $id = sprintf("mosparo-box-%s", $id);
 
-        return '<div '.($id ? "id=\"$id\"" : '').' class="h-captcha'.($class ? " $class" : '').'" data-sitekey="'.$this->captchaSiteKey.'" data-callback=""'.$attributes.'></div>'
-            ."<script async defer>
-                window.captchas = window.captchas || [];
-                setTimeout(() => {
-                    if (window.captchas['{$id}']) {
-                        window.hcaptcha.reset(window.captchas['{$id}'])
-                    }
-                    else {
-                        window.captchas['{$id}'] = window.hcaptcha.render('$id')
-                    }
-                }, 500);
-            </script>";
+        // @todo: add attributes
+        // @todo: add mosparo options
+
+        return sprintf('
+            <div id="%s" class="%s"></div>
+            <script>
+                var m;
+                window.onload = function(){
+                    m = new mosparo(
+                           "%s", 
+                           "%s", 
+                           "%s",
+                           "%s", 
+                    );
+                };
+            </script>
+            ',
+            $id,
+            $class,
+            $id,
+            $this->mosparoHost,
+            $this->mosparoUuid,
+            $this->mosparoPublicKey
+        );
     }
 
     /**
