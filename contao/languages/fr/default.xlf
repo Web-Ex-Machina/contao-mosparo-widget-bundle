@@ -4,9 +4,11 @@
         <body>
             <trans-unit id="FFL.mosparo_captcha.0">
                 <source>Mosparo Captcha</source>
+                <target>Mosparo Captcha</target>
             </trans-unit>
             <trans-unit id="FFL.mosparo_captcha.1">
-                <source>Provides an <a href="https://mosparo.io/" title="mosparo.io">Mosparo</a> antispam form field to verify that the form is being submitted by a human (CAPTCHA).</source>
+                <source>Provides an &lt;a href="https://mosparo.io/" title="mosparo.io" target="_blank"&gt;Mosparo&lt;/a&gt; antispam form field to verify that the form is being submitted by a human (CAPTCHA).</source>
+                <target>Affiche un champ anti-spam &lt;a href="https://mosparo.io/" title="mosparo.io" target="_blank"&gt;Mosparo&lt;/a&gt; qui vérifie que le formulaire a été envoyé par un humain (CAPTCHA).</target>
             </trans-unit>
         </body>
     </file>
