@@ -11,7 +11,7 @@ services:
 
     WEM\MosparoBundle\:
         resource: ../../../src/
-        exclude: ../../../src/{DependencyInjection,Widget}
+        exclude: ../../../src/{DependencyInjection}
 
     WEM\MosparoBundle\Service\MosparoService:
         arguments: [
