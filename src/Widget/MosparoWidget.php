@@ -54,17 +54,16 @@ class MosparoWidget extends Widget
             return;
         }
 
+        $data = array_merge($_POST, $_SESSION['FORM_DATA']);
+
         try {
-            $codeValid = $this->captcha->validate($_POST);
+            $codeValid = $this->captcha->validate($data);
 
             if (!$codeValid) {
                 $this->class = 'error';
                 $this->addError($GLOBALS['TL_LANG']['ERR']['mosparo_captcha']['invalid']);
             }
         } catch (\Exception $exception) {
-            $logger = System::getContainer()->get('logger');
-            $logger->error('[Mosparo] Captcha validation failed with '.$exception->getMessage(), $exception->getTrace());
-
             $this->class = 'error';
             $this->addError($GLOBALS['TL_LANG']['ERR']['mosparo_captcha']['failed']);
         }

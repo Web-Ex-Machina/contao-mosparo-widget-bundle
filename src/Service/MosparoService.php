@@ -86,12 +86,10 @@ class MosparoService
 
         $result = $client->verifySubmission($data, $mosparoSubmitToken, $mosparoValidationToken);
 
-        dump($result);
-
         if ($result->isSubmittable()) {
             return true;
         }
 
-        throw new Exception(implode(', ', $result->getIssues()));
+        throw new \Exception(implode(', ', $result->getIssues()));
     }
 }
