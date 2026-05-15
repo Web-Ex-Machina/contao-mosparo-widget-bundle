@@ -8,6 +8,7 @@ use Contao\Controller;
 use Contao\FormFieldModel;
 use Contao\System;
 use Contao\Widget;
+use Symfony\Component\HttpFoundation\Request;
 use WEM\MosparoBundle\Service\MosparoService;
 
 /**
@@ -30,7 +31,7 @@ class MosparoWidget extends Widget
         $this->name = 'captcha-response';
 
         // @phpstan-ignore-next-line
-        if (TL_MODE === 'BE') {
+        if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest(System::getContainer()->get('request_stack')->getCurrentRequest() ?? Request::create(''))) { 
             return;
         }
 
@@ -72,7 +73,7 @@ class MosparoWidget extends Widget
     public function generate(): string
     {
         // @phpstan-ignore-next-line
-        if (TL_MODE === 'BE') {
+        if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest(System::getContainer()->get('request_stack')->getCurrentRequest() ?? Request::create(''))) {
             return '';
         }
 
