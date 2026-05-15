@@ -8,6 +8,7 @@ use Contao\Controller;
 use Contao\FormFieldModel;
 use Contao\System;
 use Contao\Widget;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use WEM\MosparoBundle\Service\MosparoService;
 
@@ -45,17 +46,16 @@ class MosparoWidget extends Widget
 
     public function validate(): void
     {
-        // In case the value was set programmatically because of AJAX etc.
-        $_POST = empty($_POST) ? Controller::getContainer()->get('request_stack')->getCurrentRequest()->request->all() : $_POST;
+        // Retrieve all data of the request
+        $request = static::getRequest();
+        $data = $request->request->all();
 
-        if (!isset($_POST['_mosparo_submitToken']) || !isset($_POST['_mosparo_validationToken'])) {
+        if (!isset($data['_mosparo_submitToken']) || !isset($data['_mosparo_validationToken'])) {
             $this->class = 'error';
             $this->addError($GLOBALS['TL_LANG']['ERR']['mosparo_captcha']['missingPostVars']);
 
             return;
         }
-
-        $data = array_merge($_POST, $_SESSION['FORM_DATA']);
 
         try {
             $codeValid = $this->captcha->validate($data);
@@ -78,5 +78,10 @@ class MosparoWidget extends Widget
         }
 
         return $this->captcha->getCaptchaHtml($this->getWidgetId(), $this->class, $this->getAttributes());
+    }
+
+    private static function getRequest(): Request|null
+    {
+        return System::getContainer()?->get('request_stack', ContainerInterface::NULL_ON_INVALID_REFERENCE)?->getCurrentRequest();
     }
 }
