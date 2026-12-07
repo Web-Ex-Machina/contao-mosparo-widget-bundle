@@ -56,15 +56,22 @@ class MosparoService
         // @todo: add attributes
         // @todo: add mosparo options
 
+        // Contao can reuse the same rendered form several times on a page (e.g. identical insert tags), so the box ids
+        // are generated client-side: each script initializes every box of this field that is not initialized yet.
+        // The script can also be injected after page load (e.g. when a modal refreshes its content), so it does not
+        // rely on the load event only.
         return sprintf('
-            <div id="%s" class="%s"></div>
+            <div data-mosparo-box="%s" class="%s"></div>
             <script>
                 (function () {
                     var init = function () {
-                        new mosparo("%s", "%s", "%s", "%s");
+                        document.querySelectorAll(\'[data-mosparo-box="%s"]:not([data-mosparo-initialized])\').forEach(function (box) {
+                            box.setAttribute("data-mosparo-initialized", "1");
+                            box.id = "%s-" + Math.random().toString(36).slice(2, 10);
+                            new mosparo(box.id, "%s", "%s", "%s");
+                        });
                     };
 
-                    // The snippet can be injected after page load (e.g. when a modal refreshes its content)
                     if ("complete" === document.readyState) {
                         init();
                     } else {
@@ -75,6 +82,7 @@ class MosparoService
             ',
             $id,
             $class,
+            $id,
             $id,
             $this->mosparoHost,
             $this->mosparoUuid,

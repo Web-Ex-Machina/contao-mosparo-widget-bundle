@@ -40,8 +40,8 @@ class MosparoWidget extends Widget
 
     public function getWidgetId(): string
     {
-        // The same form can be rendered several times on a page, so each box needs its own id
-        return $this->id . '-' . bin2hex(random_bytes(4));
+        // Unique per form field only: the per-box id is generated client-side, see MosparoService::getCaptchaHtml()
+        return (string) $this->id;
     }
 
     public function validate(): void
