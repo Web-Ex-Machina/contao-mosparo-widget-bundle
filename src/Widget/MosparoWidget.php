@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace WEM\MosparoBundle\Widget;
 
 use Contao\Controller;
-use Contao\FormFieldModel;
 use Contao\System;
 use Contao\Widget;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -41,7 +40,8 @@ class MosparoWidget extends Widget
 
     public function getWidgetId(): string
     {
-        return 'mosparo-box' . FormFieldModel::findById($this->id)->pid;
+        // The same form can be rendered several times on a page, so each box needs its own id
+        return $this->id . '-' . bin2hex(random_bytes(4));
     }
 
     public function validate(): void
