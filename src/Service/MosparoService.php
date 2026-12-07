@@ -59,15 +59,18 @@ class MosparoService
         return sprintf('
             <div id="%s" class="%s"></div>
             <script>
-                var m;
-                window.onload = function(){
-                    m = new mosparo(
-                           "%s", 
-                           "%s", 
-                           "%s",
-                           "%s", 
-                    );
-                };
+                (function () {
+                    var init = function () {
+                        new mosparo("%s", "%s", "%s", "%s");
+                    };
+
+                    // The snippet can be injected after page load (e.g. when a modal refreshes its content)
+                    if ("complete" === document.readyState) {
+                        init();
+                    } else {
+                        window.addEventListener("load", init);
+                    }
+                })();
             </script>
             ',
             $id,
