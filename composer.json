@@ -17,8 +17,8 @@
         "source":"https://github.com/web-ex-machina/contao-mosparo-widget-bundle"
     },
     "require": {
-        "php": "^7.4||^8.2",
-        "contao/core-bundle": "^4.13||^5.0",
+        "php": "^7.4 || ^8.0",
+        "contao/core-bundle": "^4.9 || ^5.0",
         "contao/manager-plugin": "^2.13",
         "mosparo/php-api-client": "^1.1"
     },

@@ -80,8 +80,10 @@ class MosparoWidget extends Widget
         return $this->captcha->getCaptchaHtml($this->getWidgetId(), $this->class, $this->getAttributes());
     }
 
-    private static function getRequest(): Request|null
+    private static function getRequest(): ?Request
     {
-        return System::getContainer()?->get('request_stack', ContainerInterface::NULL_ON_INVALID_REFERENCE)?->getCurrentRequest();
+        $requestStack = System::getContainer()->get('request_stack', ContainerInterface::NULL_ON_INVALID_REFERENCE);
+
+        return null !== $requestStack ? $requestStack->getCurrentRequest() : null;
     }
 }
