@@ -16,14 +16,27 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class MosparoService
 {
+    private LoggerInterface $logger;
+    private HttpClientInterface $httpClient;
+    private string $mosparoHost;
+    private string $mosparoUuid;
+    private string $mosparoPublicKey;
+    private string $mosparoPrivateKey;
+
     public function __construct(
-        private LoggerInterface $logger, 
-        private HttpClientInterface $httpClient,
-        private readonly string $mosparoHost,
-        private readonly string $mosparoUuid,
-        private readonly string $mosparoPublicKey,
-        private readonly string $mosparoPrivateKey,
+        LoggerInterface $logger,
+        HttpClientInterface $httpClient,
+        string $mosparoHost,
+        string $mosparoUuid,
+        string $mosparoPublicKey,
+        string $mosparoPrivateKey
     ) {
+        $this->logger = $logger;
+        $this->httpClient = $httpClient;
+        $this->mosparoHost = $mosparoHost;
+        $this->mosparoUuid = $mosparoUuid;
+        $this->mosparoPublicKey = $mosparoPublicKey;
+        $this->mosparoPrivateKey = $mosparoPrivateKey;
     }
 
     public function getStylesHtml(): string

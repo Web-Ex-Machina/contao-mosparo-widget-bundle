@@ -13,6 +13,8 @@ Functionnalities
 System requirements
 -------------------
 
+ * PHP 7.4 or higher
+ * Contao 4.9
  * Contao 4.13
  * Contao 5.3
 
