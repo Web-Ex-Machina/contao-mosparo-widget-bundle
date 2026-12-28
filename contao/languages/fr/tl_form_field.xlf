@@ -2,7 +2,50 @@
 <xliff version="1.1">
     <file datatype="php" original="src/Resources/contao/languages/en/tl_form_field.php" source-language="en" target-language="fr">
         <body>
-            
+            <trans-unit id="tl_form_field.mosparo_legend">
+                <source>Mosparo settings</source>
+                <target>Réglages Mosparo</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_invisible.0">
+                <source>Invisible mode</source>
+                <target>Mode invisible</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_invisible.1">
+                <source>Hide the Mosparo box: the form is checked when it is submitted.</source>
+                <target>Masque la case Mosparo : le formulaire est vérifié à son envoi.</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_language.0">
+                <source>Language</source>
+                <target>Langue</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_language.1">
+                <source>Language of the Mosparo box, e.g. fr or fr_FR. Leave empty to use the page language.</source>
+                <target>Langue de la case Mosparo, par ex. fr ou fr_FR. Laisser vide pour utiliser la langue de la page.</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_messages.0">
+                <source>Custom messages</source>
+                <target>Messages personnalisés</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_messages.1">
+                <source>Key: label, accessibilityCheckingData, accessibilityDataValid, accessibilityProtectedBy, errorGotNoToken, errorInternalError, errorNoSubmitTokenAvailable, errorSpamDetected, errorLockedOut (%datetime%), errorDelay (%seconds%) or hpLeaveEmpty.</source>
+                <target>Clé : label, accessibilityCheckingData, accessibilityDataValid, accessibilityProtectedBy, errorGotNoToken, errorInternalError, errorNoSubmitTokenAvailable, errorSpamDetected, errorLockedOut (%datetime%), errorDelay (%seconds%) ou hpLeaveEmpty.</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_multistep.0">
+                <source>Multi-step form</source>
+                <target>Formulaire en plusieurs étapes</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_multistep.1">
+                <source>The form is split into several pages, with a Mosparo field on each step.</source>
+                <target>Le formulaire est réparti sur plusieurs pages, avec un champ Mosparo à chaque étape.</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_last_step.0">
+                <source>Last step</source>
+                <target>Dernière étape</target>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_last_step.1">
+                <source>This Mosparo field is on the last step: the whole submission is verified here.</source>
+                <target>Ce champ Mosparo est sur la dernière étape : tout l'envoi est vérifié ici.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

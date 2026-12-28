@@ -16,7 +16,7 @@ System requirements
  * PHP 7.4 or higher
  * Contao 4.9
  * Contao 4.13
- * Contao 5.3
+ * Contao 5.3 to 5.7
 
 Installation
 ------------
@@ -47,6 +47,31 @@ wem_mosparo:
 | `uuid`             | `''`          | Project UUIDv4 like `b8184c5e-39ca-49c7-8f0c-1a8031df8cea`                                                                         | yes  |                                                                                                 | no       |
 | `public_key`       | `''`          | Project Public API Key                                                                                                                 | yes  |
 | `private_key`      | `''`          | Project Private API key                                                                                                                | yes  |
+
+### Form field settings
+
+Add a `Mosparo Captcha` field to your form. Its settings:
+
+| Setting | Info |
+|---------|------|
+| Invisible mode | Hides the Mosparo box: the form is checked when it is submitted. |
+| Language | Language of the box, e.g. `fr` or `fr_FR`. Empty: the page language is used. |
+| Custom messages | Replace the box texts. Keys: `label`, `accessibilityCheckingData`, `accessibilityDataValid`, `accessibilityProtectedBy`, `errorGotNoToken`, `errorInternalError`, `errorNoSubmitTokenAvailable`, `errorSpamDetected`, `errorLockedOut` (`%datetime%`), `errorDelay` (`%seconds%`), `hpLeaveEmpty`. |
+| Multi-step form | The form is split into several pages (e.g. with a multi-step form extension): add a Mosparo field on each step and check `Last step` on the last one. The data of each step is kept in the session and the whole submission is verified on the last step. |
+
+### Verified and ignored fields
+
+On submission, the bundle checks that Mosparo validated the submission **and** that every filled text field (`text`, `textarea`) was verified, as recommended by the [Mosparo documentation](https://documentation.mosparo.io/docs/integration/bypass_protection).
+
+As the Mosparo frontend does, these fields are not sent to Mosparo: password, file upload, hidden, checkbox, radio and submit fields, the Contao hidden inputs (`FORM_SUBMIT`, `REQUEST_TOKEN`, `MAX_FILE_SIZE`), and any field with the CSS class `mosparo__ignored-field`.
+
+### Content Security Policy
+
+The bundle uses no inline script. When the page sends a Content Security Policy (Contao 5.3+), the Mosparo host is added to `script-src`, `style-src`, `connect-src` and `img-src`. With a CSP set elsewhere (server, other bundle), allow your Mosparo host in these directives yourself.
+
+### Errors
+
+Mosparo failures (server unreachable, API errors) are logged as errors in the Contao system log; the form is then refused. Rejected submissions are logged as info.
 
 Documentation
 -------------

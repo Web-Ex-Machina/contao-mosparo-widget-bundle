@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<xliff version="1.1">
+    <file datatype="php" original="src/Resources/contao/languages/en/default.php" source-language="en">
+        <body>
+            <trans-unit id="FFL.mosparo_captcha.0">
+                <source>Mosparo Captcha</source>
+            </trans-unit>
+            <trans-unit id="FFL.mosparo_captcha.1">
+                <source>Provides an &lt;a href="https://mosparo.io/" title="mosparo.io" target="_blank"&gt;Mosparo&lt;/a&gt; antispam form field to verify that the form is being submitted by a human (CAPTCHA).</source>
+            </trans-unit>
+            <trans-unit id="ERR.mosparo_captcha.missingPostVars">
+                <source>Please confirm that you are not a robot.</source>
+            </trans-unit>
+            <trans-unit id="ERR.mosparo_captcha.invalid">
+                <source>Your submission was detected as spam. Please check your entries and try again.</source>
+            </trans-unit>
+            <trans-unit id="ERR.mosparo_captcha.failed">
+                <source>The spam protection is not available right now. Please try again later.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
