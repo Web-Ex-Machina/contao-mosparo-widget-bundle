@@ -21,5 +21,6 @@ services:
     WEM\MosparoBundle\EventListener\CompileFormFieldsListener:
         arguments:
             - '@WEM\MosparoBundle\Service\MosparoService'
+            - '@?contao.routing.response_context_accessor'
         tags:
             - { name: contao.hook, hook: compileFormFields }

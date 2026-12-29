@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<xliff version="1.1">
+    <file datatype="php" original="src/Resources/contao/languages/en/tl_form_field.php" source-language="en">
+        <body>
+            <trans-unit id="tl_form_field.mosparo_legend">
+                <source>Mosparo settings</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_invisible.0">
+                <source>Invisible mode</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_invisible.1">
+                <source>Hide the Mosparo box: the form is checked when it is submitted.</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_language.0">
+                <source>Language</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_language.1">
+                <source>Language of the Mosparo box, e.g. fr or fr_FR. Leave empty to use the page language.</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_messages.0">
+                <source>Custom messages</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_messages.1">
+                <source>Key: label, accessibilityCheckingData, accessibilityDataValid, accessibilityProtectedBy, errorGotNoToken, errorInternalError, errorNoSubmitTokenAvailable, errorSpamDetected, errorLockedOut (%datetime%), errorDelay (%seconds%) or hpLeaveEmpty.</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_multistep.0">
+                <source>Multi-step form</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_multistep.1">
+                <source>The form is split into several pages, with a Mosparo field on each step.</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_last_step.0">
+                <source>Last step</source>
+            </trans-unit>
+            <trans-unit id="tl_form_field.mosparo_last_step.1">
+                <source>This Mosparo field is on the last step: the whole submission is verified here.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
